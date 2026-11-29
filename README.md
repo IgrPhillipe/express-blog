@@ -1,36 +1,54 @@
-<h1>Blog App</h1>
-It is a blog application where you can read posts and list them by categories.
-The blog also has a login and registration system, where you can choose between two levels of access: user and administrator.
-The user can only read the posts, but administrators can create, edit or delete posts and categories.
-It also has an authentication system using passport.js middleware.
+# Blog App
 
-<h2>Technologies used:</h2>
-<ul>
-  <li><b>Express.js:</b> To structure the web application.</li>
-  <li><b>Handlebars:</b> To create the html pages dynamically.</li>
-  <li><b>MongoDB:</b> NoSQL Database.</li>
-  <li><b>Mongoose:</b> To establish a connection with MongoDB.</li>
-  <li><b>Bootsrap:</b> To create the front end of the application in a more simplified way.</li>
-  <li><b>Passport.js:</b> To authenticate and protect user data.</li>
-</ul>
+Server-rendered blog where visitors read posts and browse them by category. Users register and log in, and administrators create, edit and delete posts and categories.
 
-<h2>How to install and run the project:</h2>
-<h3>1. Install dependencies</h3>
-<p>Run <code>yarn install</code> or <code>npm install</code> on application folder, this command will install the project's dependencies.</p>
+## Features
+- Home page with posts sorted by date, plus a page for each post
+- Category list and posts filtered by category
+- Registration and login with Passport.js (local strategy) and bcrypt-hashed passwords
+- Two access levels chosen at registration: user and administrator
+- Admin area to create, edit and delete posts and categories, restricted to administrators
+- Flash messages for success and error feedback
 
-<h3>2. Create a env file</h3>
-<p>Create a file named <code>.env</code> and, inside of it, place this:</p>
-  
-    PORT=[PORT]
-    SECRET=[SECRET]
-  
-<p>Where:</p>
-  
-<ul>
-    <li>[PORT] is which port you want the server to run on.</li>
-    <li>[SECRET] is the key to generate the session.</li>
-</ul>
-  
-<h3>3. Running</h3>
-<p>The command to run this project is <code>node app.js</code>.</p>
-<p>You will find the project on <code>localhost:[PORT]</code>.</p>
+## Tech Stack
+- **Backend:** Node.js, Express, express-session, Passport.js, bcryptjs, connect-flash, dotenv
+- **Frontend:** Handlebars (express-handlebars), Bootstrap 5
+- **Database:** MongoDB, Mongoose
+
+## Getting Started
+
+### Prerequisites
+- Node.js, npm
+- MongoDB running locally: the app connects to `mongodb://localhost/blogapp`
+
+### Installation
+```bash
+git clone git@github.com:IgrPhillipe/blogapp-nodejs.git
+cd blogapp-nodejs
+npm install
+cp .env.example .env
+```
+
+Edit `.env`:
+- `PORT`: port the server listens on
+- `SECRET`: secret used to sign the session
+
+### Running
+```bash
+node app.js
+```
+The app runs on `http://localhost:<PORT>`.
+
+## Project Structure
+```text
+app.js     Express setup, session, MongoDB connection and public routes
+config/    Passport local strategy
+helpers/   isAdmin middleware
+models/    Mongoose models (Post, Category, User)
+routes/    admin and user routes
+views/     Handlebars templates
+public/    Bootstrap CSS and JS
+```
+
+## Context
+Study project built in December 2020 to learn Node.js. No longer maintained.
