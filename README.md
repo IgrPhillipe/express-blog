@@ -1,4 +1,4 @@
-# Blog App
+# Express Blog
 
 Server-rendered blog where visitors read posts and browse them by category. Users register and log in, and administrators create, edit and delete posts and categories.
 
@@ -23,8 +23,8 @@ Server-rendered blog where visitors read posts and browse them by category. User
 
 ### Installation
 ```bash
-git clone git@github.com:IgrPhillipe/blogapp-nodejs.git
-cd blogapp-nodejs
+git clone git@github.com:IgrPhillipe/express-blog.git
+cd express-blog
 npm install
 cp .env.example .env
 ```
