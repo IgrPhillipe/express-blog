@@ -1,54 +1,33 @@
 # Express Blog
 
-Server-rendered blog where visitors read posts and browse them by category. Users register and log in, and administrators create, edit and delete posts and categories.
+Server-rendered blog with categories, user accounts and an admin area.
 
 ## Features
-- Home page with posts sorted by date, plus a page for each post
-- Category list and posts filtered by category
-- Registration and login with Passport.js (local strategy) and bcrypt-hashed passwords
-- Two access levels chosen at registration: user and administrator
-- Admin area to create, edit and delete posts and categories, restricted to administrators
-- Flash messages for success and error feedback
 
-## Tech Stack
-- **Backend:** Node.js, Express, express-session, Passport.js, bcryptjs, connect-flash, dotenv
-- **Frontend:** Handlebars (express-handlebars), Bootstrap 5
+- Posts by date and category
+- Registration and login
+- Admin area for posts and categories
+
+## Stack
+
+- **Frontend:** Handlebars, Bootstrap 5
+- **Backend:** Node.js, Express, Passport.js
 - **Database:** MongoDB, Mongoose
 
-## Getting Started
+## Setup
 
-### Prerequisites
-- Node.js, npm
-- MongoDB running locally: the app connects to `mongodb://localhost/blogapp`
+Requires Node.js, npm and MongoDB running locally.
 
-### Installation
 ```bash
 git clone git@github.com:IgrPhillipe/express-blog.git
 cd express-blog
 npm install
-cp .env.example .env
-```
-
-Edit `.env`:
-- `PORT`: port the server listens on
-- `SECRET`: secret used to sign the session
-
-### Running
-```bash
+cp .env.example .env # set PORT and SECRET
 node app.js
 ```
-The app runs on `http://localhost:<PORT>`.
 
-## Project Structure
-```text
-app.js     Express setup, session, MongoDB connection and public routes
-config/    Passport local strategy
-helpers/   isAdmin middleware
-models/    Mongoose models (Post, Category, User)
-routes/    admin and user routes
-views/     Handlebars templates
-public/    Bootstrap CSS and JS
-```
+App: `http://localhost:<PORT>`. Variables: [.env.example](.env.example).
 
-## Context
-Study project built in December 2020 to learn Node.js. No longer maintained.
+## Status
+
+Unmaintained. Built in 2020.
